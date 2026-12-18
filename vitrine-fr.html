@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vitrine MTL – Boutiques éphémères à Montréal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F7; --card:#FFFFFF; --ink:#12233A; --muted:#51647C; --line:#D5DEE8;
+  --accent:#F2B531; --accent-ink:#12233A; --teal:#1E7F74; --awning-a:#1E7F74; --awning-b:#F7F3E8;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0E1A2A;--card:#16273B;--ink:#EAF0F7;--muted:#9FB2C8;--line:#27405C;--awning-b:#E9E3D3;}
+}
+:root[data-theme="dark"]{--bg:#0E1A2A;--card:#16273B;--ink:#EAF0F7;--muted:#9FB2C8;--line:#27405C;--awning-b:#E9E3D3;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55;font-size:17px}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.awning{height:46px;background:
+  radial-gradient(circle at 50% 100%,var(--bg) 0 14px,transparent 15px) 0 100%/56px 28px repeat-x,
+  repeating-linear-gradient(90deg,var(--awning-a) 0 28px,var(--awning-b) 28px 56px);}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px;flex-wrap:wrap}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.logo span{color:var(--teal)}
+nav{display:flex;align-items:center;gap:20px}
+a.nav{color:var(--ink);font-weight:500;text-decoration:none;border-bottom:2px solid var(--accent)}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--ink);font:700 14px "DM Sans",sans-serif;padding:7px 13px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.hero{padding:44px 0 36px;max-width:780px}
+.hero h1{font-size:clamp(38px,7vw,72px);font-weight:800;letter-spacing:-.025em}
+.hero p{font-size:20px;color:var(--muted);max-width:580px;margin:18px 0 8px}
+.hero .sub{font-size:17px;font-style:italic;margin:0 0 26px;color:var(--teal)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:14px 22px;font:700 16px "DM Sans",sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(.95)}
+.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:20px 0 48px}
+.steps h3{font-size:20px;margin-bottom:6px}
+.steps p{margin:0;color:var(--muted);font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.bar h2{font-size:clamp(28px,4vw,40px)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 15px;font:500 15px "DM Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.space{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.shopfront{height:132px;position:relative;display:flex;align-items:flex-end;padding:0 16px 12px}
+.shopfront::before{content:"";position:absolute;inset:0 0 auto 0;height:34px;background:repeating-linear-gradient(90deg,var(--c1) 0 24px,rgba(255,255,255,.88) 24px 48px)}
+.shopfront b{position:relative;font:800 20px "Bricolage Grotesque",sans-serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:15px}
+.price{font:800 26px "Bricolage Grotesque",sans-serif}
+.price small{font:400 15px "DM Sans",sans-serif;color:var(--muted)}
+.tag{font-size:14px;color:var(--teal);font-weight:700}
+.space .btn{margin-top:auto;text-align:center}
+.note{background:var(--card);border-left:5px solid var(--accent);padding:14px 18px;border-radius:8px;margin:0 0 24px;color:var(--muted);font-size:15px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:56px 0 0}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.trust h3{font-size:18px;margin-bottom:6px}
+.trust p{margin:0;color:var(--muted);font-size:15px}
+.landlord{margin:40px 0;padding:34px;background:var(--ink);color:var(--bg);border-radius:18px;display:grid;gap:12px;grid-template-columns:1.4fr 1fr;align-items:center}
+.landlord h2{font-size:clamp(26px,4vw,38px)}
+.landlord p{margin:6px 0 0;opacity:.85}
+.landlord .btn{justify-self:start}
+footer{padding:20px 0 46px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+dialog{border:0;border-radius:16px;padding:0;max-width:480px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,35,.6)}
+form{padding:24px;display:grid;gap:14px}
+form h3{font-size:26px}
+label{display:grid;gap:5px;font-weight:700;font-size:15px}
+input,textarea{font:400 16px "DM Sans",sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.status{font-size:15px;color:var(--teal);min-height:1.2em}
+@media (max-width:760px){.steps,.trust{grid-template-columns:1fr}.landlord{grid-template-columns:1fr;padding:24px}.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.hero h1{animation:rise .7s ease both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="awning" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">Vitrine<span>MTL</span></div>
+    <nav>
+      <a class="nav" href="#espaces" data-i="nav"></a>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1 data-i="h1"></h1>
+    <p data-i="heroP"></p>
+    <p class="sub" data-i="sub"></p>
+    <a class="btn" href="#espaces" data-i="cta"></a>
+  </section>
+
+  <section class="steps" aria-label="Comment ça marche">
+    <div><h3 data-i="s1t"></h3><p data-i="s1p"></p></div>
+    <div><h3 data-i="s2t"></h3><p data-i="s2p"></p></div>
+    <div><h3 data-i="s3t"></h3><p data-i="s3p"></p></div>
+  </section>
+
+  <section id="espaces">
+    <div class="bar">
+      <h2 data-i="spacesH"></h2>
+      <div class="filters" id="filters" role="group"></div>
+    </div>
+    <p class="note" data-i="note"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="trust">
+    <div><h3 data-i="t1t"></h3><p data-i="t1p"></p></div>
+    <div><h3 data-i="t2t"></h3><p data-i="t2p"></p></div>
+    <div><h3 data-i="t3t"></h3><p data-i="t3p"></p></div>
+  </section>
+
+  <section class="landlord">
+    <div><h2 data-i="llH"></h2><p data-i="llP"></p></div>
+    <a class="btn" id="landlordLink" href="#" data-i="llBtn"></a>
+  </section>
+
+  <footer data-i="foot"></footer>
+</div>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h3 data-i="fTitle"></h3>
+    <div id="picked" class="tag"></div>
+    <label><span data-i="fBrand"></span><input name="brand" required autocomplete="organization"></label>
+    <label><span data-i="fEmail"></span><input name="email" type="email" required autocomplete="email"></label>
+    <div class="row">
+      <label><span data-i="fStart"></span><input name="start" type="date" required></label>
+      <label><span data-i="fEnd"></span><input name="end" type="date" required></label>
+    </div>
+    <label><span data-i="fLink"></span><input name="link" placeholder="@votremarque"></label>
+    <label><span data-i="fWhat"></span><textarea name="what" rows="3" required></textarea></label>
+    <div class="actions">
+      <button class="btn" type="submit" data-i="fSend"></button>
+      <button class="btn ghost" type="button" id="cancel" data-i="fCancel"></button>
+    </div>
+    <div class="status" id="status" role="status"></div>
+  </form>
+</dialog>
+
+<script>
+// ====== À MODIFIER / EDIT THESE ======
+var CONTACT_EMAIL = "vitrinemontreal@gmail.com";
+var SPACES = [
+  {id:"p1", name:"Local d’angle, rue Saint-Denis", area:"Plateau", size:620, price:140, color:"#1E7F74",
+   av:{fr:"Fins de semaine (ven.–dim.)", en:"Weekends (Fri–Sun)"}},
+  {id:"p2", name:"Boutique lumineuse près de Fairmount", area:"Mile End", size:480, price:165, color:"#C2543A",
+   av:{fr:"Toute semaine en décembre", en:"Any week in December"}},
+  {id:"p3", name:"Rez-de-chaussée, rue Notre-Dame", area:"Saint-Henri", size:900, price:210, color:"#3B5BA5",
+   av:{fr:"Semaine et fin de semaine", en:"Weekdays and weekends"}},
+  {id:"p4", name:"Petite vitrine à Villeray", area:"Villeray", size:350, price:95, color:"#8A5A9E",
+   av:{fr:"Fins de semaine (ven.–dim.)", en:"Weekends (Fri–Sun)"}},
+  {id:"p5", name:"Local style loft, Griffintown", area:"Griffintown", size:1100, price:260, color:"#B8801A",
+   av:{fr:"Deux semaines en janvier", en:"Two weeks in January"}},
+  {id:"p6", name:"Façade de café, rue Wellington", area:"Verdun", size:540, price:120, color:"#2F7F9E",
+   av:{fr:"Toutes les fins de semaine", en:"Every weekend"}}
+];
+// =====================================
+
+var T = {
+fr:{nav:"Voir les espaces",
+ h1:"Votre marque, dans une vraie vitrine montréalaise.",
+ heroP:"Réservez un local vacant pour une fin de semaine ou une semaine. Sans bail, sans gros dépôt. Nous nous occupons du propriétaire, vous apportez vos produits.",
+ sub:"Your brand, in a real Montréal storefront. Pop-up shops, simplified.",
+ cta:"Parcourir les espaces",
+ s1t:"1. Choisissez un espace",s1p:"Sélectionnez un quartier, une superficie et des dates qui conviennent à votre marque.",
+ s2t:"2. Envoyez une demande",s2p:"Dites-nous ce que vous vendez. Nous confirmons avec le propriétaire en 48 heures. / We confirm within 48 hours.",
+ s3t:"3. Ouvrez vos portes",s3p:"Payez le tarif journalier, recevez les clés et vendez à une vraie clientèle de quartier.",
+ spacesH:"Espaces disponibles",all:"Tous",
+ note:"Ces annonces sont des exemples. Remplacez-les par vos vrais locaux dans la liste SPACES au début du script.",
+ t1t:"Sans engagement",t1p:"Aucun bail à long terme. Vous payez seulement les jours réservés.",
+ t2t:"Bilingue par nature",t2p:"Service en français et en anglais, conforme à la réalité de Montréal.",
+ t3t:"Clé en main",t3p:"Entente claire avec le propriétaire, accès au local et soutien avant l’ouverture.",
+ llH:"Un local vacant? Rentabilisez-le.",llP:"Inscrivez-le gratuitement. Vous ne payez que lorsqu’une marque le réserve. / List it free, pay only when it books.",
+ llBtn:"Écrivez-nous au sujet de votre local",
+ foot:"© Vitrine MTL · Montréal (Québec) · Français / English",
+ fTitle:"Demander cet espace",fBrand:"Nom de la marque",fEmail:"Votre courriel",fStart:"Date de début",fEnd:"Date de fin",
+ fLink:"Instagram ou site Web",fWhat:"Que vendrez-vous?",fSend:"Envoyer la demande",fCancel:"Annuler",
+ day:"par jour",sq:"pi²",
+ ok:"Ouverture de votre application de courriel. Si rien ne s’ouvre, votre demande a été copiée : collez-la dans un courriel à ",
+ subj:"Demande de pop-up : ",llSubj:"J’ai un local commercial vacant",
+ body:["Demande de boutique éphémère","Espace","Marque","Courriel","Dates","Lien","Produits"]},
+en:{nav:"See spaces",
+ h1:"Your brand, in a real Montréal storefront.",
+ heroP:"Book an empty shop for a weekend or a week. No lease, no big deposit. We handle the owner, you bring the products.",
+ sub:"Votre marque, dans une vraie vitrine montréalaise. Boutiques éphémères, simplifiées.",
+ cta:"Browse spaces",
+ s1t:"1. Pick a space",s1p:"Choose a neighbourhood, size and dates that fit your brand.",
+ s2t:"2. Send a request",s2p:"Tell us what you sell. We confirm with the owner within 48 hours.",
+ s3t:"3. Open your doors",s3p:"Pay the day rate, get the keys and sell to real neighbourhood foot traffic.",
+ spacesH:"Available spaces",all:"All",
+ note:"These listings are examples. Replace them with your real spaces in the SPACES list at the top of the script.",
+ t1t:"No commitment",t1p:"No long-term lease. You only pay for the days you book.",
+ t2t:"Bilingual by design",t2p:"Service in French and English, built for how Montréal works.",
+ t3t:"Turn-key",t3p:"A clear agreement with the owner, access to the space and support before opening.",
+ llH:"Own an empty storefront? Make it earn.",llP:"List it for free. You only pay when a brand books it.",
+ llBtn:"Email us about your space",
+ foot:"© Vitrine MTL · Montréal, Québec · English / Français",
+ fTitle:"Request this space",fBrand:"Brand name",fEmail:"Your email",fStart:"Start date",fEnd:"End date",
+ fLink:"Instagram or website",fWhat:"What will you sell?",fSend:"Send request",fCancel:"Cancel",
+ day:"per day",sq:"sq ft",
+ ok:"Opening your email app. If nothing opens, your request was copied. Paste it into an email to ",
+ subj:"Pop-up request: ",llSubj:"I have an empty storefront",
+ body:["Pop-up request","Space","Brand","Email","Dates","Link","Selling"]}
+};
+var lang="fr", area="all", current=null;
+var grid=document.getElementById("grid"), filters=document.getElementById("filters");
+var dlg=document.getElementById("dlg"), form=document.getElementById("form"), status=document.getElementById("status");
+
+function applyText(){
+  var t=T[lang];
+  document.documentElement.lang = lang==="fr" ? "fr-CA" : "en-CA";
+  document.querySelectorAll("[data-i]").forEach(function(el){var k=el.getAttribute("data-i"); if(t[k]!==undefined) el.textContent=t[k];});
+  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed", b.dataset.lang===lang)});
+  filters.setAttribute("aria-label", t.spacesH);
+  document.getElementById("landlordLink").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent(t.llSubj);
+  drawFilters(); drawGrid();
+}
+function areas(){var a=["all"];SPACES.forEach(function(s){if(a.indexOf(s.area)<0)a.push(s.area)});return a}
+function drawFilters(){
+  filters.innerHTML="";
+  areas().forEach(function(a){
+    var b=document.createElement("button");b.type="button";b.className="chip";
+    b.textContent = a==="all" ? T[lang].all : a;
+    b.setAttribute("aria-pressed", a===area);
+    b.onclick=function(){area=a;drawFilters();drawGrid()};
+    filters.appendChild(b);
+  });
+}
+function money(n){return lang==="fr" ? n+" $" : "$"+n}
+function drawGrid(){
+  var t=T[lang]; grid.innerHTML="";
+  SPACES.filter(function(s){return area==="all"||s.area===area}).forEach(function(s){
+    var d=document.createElement("article");d.className="space";
+    d.innerHTML='<div class="shopfront" style="--c1:'+s.color+';background:'+s.color+'22"><b></b></div>'+
+      '<div class="body"><div class="tag"></div><div class="meta"><span class="sz"></span><span class="av"></span></div>'+
+      '<div class="price"></div><button class="btn" type="button"></button></div>';
+    d.querySelector("b").textContent=s.name;
+    d.querySelector(".tag").textContent=s.area;
+    d.querySelector(".sz").textContent=s.size+" "+t.sq;
+    d.querySelector(".av").textContent=s.av[lang];
+    d.querySelector(".price").innerHTML=money(s.price)+" <small>"+t.day+"</small>";
+    var btn=d.querySelector("button"); btn.textContent=t.fTitle; btn.onclick=function(){openForm(s)};
+    grid.appendChild(d);
+  });
+}
+function openForm(s){
+  current=s; status.textContent="";
+  document.getElementById("picked").textContent=s.name+" · "+s.area+" · "+money(s.price)+" "+T[lang].day;
+  dlg.showModal();
+}
+document.getElementById("cancel").onclick=function(){dlg.close()};
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){lang=b.dataset.lang;applyText()}});
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var t=T[lang], f=new FormData(form), L=t.body;
+  var body=L[0]+"\n\n"+L[1]+": "+current.name+" ("+current.area+")\n"+L[2]+": "+f.get("brand")+
+    "\n"+L[3]+": "+f.get("email")+"\n"+L[4]+": "+f.get("start")+" → "+f.get("end")+
+    "\n"+L[5]+": "+(f.get("link")||"-")+"\n"+L[6]+": "+f.get("what");
+  status.textContent=t.ok+CONTACT_EMAIL+".";
+  try{navigator.clipboard.writeText(body)}catch(err){}
+  window.location.href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent(t.subj+current.name)+"&body="+encodeURIComponent(body);
+});
+applyText();
+</script>
+</body>
+</html>
